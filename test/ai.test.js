@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createAiClient } from '../src/ai.js';
 import { buildMessages } from '../src/assistant.js';
 
@@ -19,20 +20,45 @@ test('клиент шлёт запрос в формате chat/completions и �
     return jsonResponse({ choices: [{ message: { content: '  Здравствуйте!  ' } }] });
   };
   const ai = createAiClient({
-    baseUrl: 'https://api.example.test/v1',
+    baseUrl: 'https://api.ccode.si/v1',
     apiKey: 'test-key',
-    model: 'zai-org/GLM-5.3-Flash',
+    model: 'deepseek-v4.1-flash-free',
     maxTokens: 300,
     fetchImpl,
   });
 
-  const reply = await ai.complete([{ role: 'user', content: 'привет' }]);
+  const messages = buildMessages(ticket, [{ role: 'user', content: 'Когда ответите?' }]);
+  const reply = await ai.complete(messages);
 
   assert.equal(reply, 'Здравствуйте!');
-  assert.equal(captured.url, 'https://api.example.test/v1/chat/completions');
+  assert.equal(captured.url, 'https://api.ccode.si/v1/chat/completions');
   assert.equal(captured.init.headers.Authorization, 'Bearer test-key');
-  assert.equal(captured.body.model, 'zai-org/GLM-5.3-Flash');
+  assert.equal(captured.body.model, 'deepseek-v4.1-flash-free');
   assert.equal(captured.body.max_tokens, 300);
+  assert.deepEqual(captured.body.messages, messages);
+});
+
+test('конфигурация использует ключ CCode и позволяет задать модель для внешнего API', () => {
+  const readAiConfig = (overrides = {}) => {
+    const configUrl = new URL('../src/config.js', import.meta.url).href;
+    const script = `import { config } from ${JSON.stringify(configUrl)}; console.log(JSON.stringify(config.ai));`;
+    const result = execFileSync(process.execPath, ['--input-type=module', '-e', script], {
+      encoding: 'utf8',
+      env: {
+        DISCORD_TOKEN: 'test-discord',
+        DATABASE_URL: 'postgres://test',
+        CCODE_API_KEY: 'test-ccode',
+        ...overrides,
+      },
+    });
+    return JSON.parse(result);
+  };
+
+  const config = readAiConfig();
+  assert.equal(config.apiKey, 'test-ccode');
+  assert.equal(config.baseUrl, 'https://api.ccode.si/v1');
+  assert.equal(config.model, 'deepseek-v4.1-flash-free');
+  assert.equal(readAiConfig({ AI_MODEL: 'deepseek-v4.1-flash' }).model, 'deepseek-v4.1-flash');
 });
 
 test('HTTP-ошибка и пустой ответ превращаются в исключение', async () => {
