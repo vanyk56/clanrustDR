@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { addressesBot } from '../src/tickets.js';
+import { addressesBot, isTicketQuestion } from '../src/tickets.js';
 
 const BOT_ID = '1396809640846557247';
 
@@ -27,4 +27,18 @@ test('слова с «бот» внутри (работа, ботинки) не 
 test('обычная фраза модератора к игроку не считается обращением к боту', () => {
   assert.equal(addressesBot('скоро проверим вас', BOT_ID), false);
   assert.equal(addressesBot('ку', BOT_ID), false);
+});
+
+test('в тикете распознаются вопросы с вопросительным знаком и без него', () => {
+  assert.equal(isTicketQuestion('Какой сейчас статус моей заявки и что мне делать дальше'), true);
+  assert.equal(isTicketQuestion('Подскажите, когда будет обзвон'), true);
+  assert.equal(isTicketQuestion('Есть новости по заявке?'), true);
+});
+
+test('обычные реплики в тикете не запускают вопрос к модели', () => {
+  assert.equal(isTicketQuestion('скоро'), false);
+  assert.equal(isTicketQuestion('скоро?'), false);
+  assert.equal(isTicketQuestion('так что закрепить нужно будет там всё'), false);
+  assert.equal(isTicketQuestion('короч мирон сто проц это прочитаешь'), false);
+  assert.equal(isTicketQuestion('спасибо, всё понял'), false);
 });

@@ -67,7 +67,6 @@ const SELECT_OPEN_ID = 'ticket:select_open';
 const ACTION_PREFIX = 'ticket:act:';
 const NEXT_PREFIX = 'ticket:next:';
 const GREETING_FALLBACK = 'Спасибо за заявку! Модераторы скоро её рассмотрят, ответ появится в этом канале.';
-const REPLY_FALLBACK = 'Сейчас не могу ответить на ваше сообщение. Модераторы увидят его в этом канале.';
 // Модель пишет это слово, когда отвечать не нужно (small talk, не по теме)
 const SKIP = '<SKIP>';
 // Если модератор писал в тикет за это время, ассистент молчит и не встревает в разговор
@@ -134,11 +133,20 @@ export function buildReasonModal() {
 
 // Распознаёт упоминание, слово «бот» или текущее имя бота в Discord.
 export function addressesBot(text, botId, botName) {
-  if (text.includes(`<@${botId}>`) || /(^|[^\p{L}])бот([^\p{L}]|$)/iu.test(text)) return true;
+  if (text.includes(`<@${botId}>`) || text.includes(`<@!${botId}>`) || /(^|[^\p{L}])бот([^\p{L}]|$)/iu.test(text)) return true;
   if (!botName) return false;
 
   const escapedName = botName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return new RegExp(`(^|[^\\p{L}\\p{N}])${escapedName}([^\\p{L}\\p{N}]|$)`, 'iu').test(text);
+}
+
+export function isTicketQuestion(text) {
+  const words = text.match(/[\p{L}\p{N}]+/gu);
+  if (!words || words.length < 2) return false;
+
+  const normalized = text.replace(/^(?:привет|здравствуйте|добрый день|подскажи(?:те)?)[,.!\s]+/iu, '');
+  return normalized.includes('?') ||
+    /^(?:как(?:ой|ая|ое|ие)?|когда|где|куда|кто|что|почему|сколько|зачем|можно|будет ли|нужно ли|надо ли|долго)(?=\s|[?!,.]|$)/iu.test(normalized);
 }
 
 // Плашка при закрытии тикета; note — необязательная первая строка (например, решение модератора)
@@ -167,6 +175,7 @@ export function createTicketBot({ client, db, ai, servers, contextMessages, stea
   const serverByGuild = new Map(servers.map((server) => [server.guildId, server]));
   // Ответы модели идут по одному на канал, чтобы не перемешивались
   const queues = new Map();
+  const pendingQuestions = new Set();
 
   const isStaff = (member, server) => {
     const roles = Array.isArray(member?.roles) ? member.roles : [...(member?.roles?.cache?.keys() ?? [])];
@@ -187,8 +196,7 @@ export function createTicketBot({ client, db, ai, servers, contextMessages, stea
   }
 
   // Генерирует ответ модели по истории тикета и отправляет его в канал.
-  // skippable: модель может промолчать через <SKIP> (для ответов игроку, не для приветствия)
-  async function respond(channel, { extra = [], fallback = null, skippable = false } = {}) {
+  async function respond(channel, { extra = [], fallback = null, question = null } = {}) {
     const ticket = await db.findTicketByChannel(channel.id);
     if (!ticket || ticket.status === 'closed') return;
 
@@ -196,14 +204,17 @@ export function createTicketBot({ client, db, ai, servers, contextMessages, stea
     if (ai) {
       try {
         const history = await db.recentMessages(ticket.id, contextMessages);
-        reply = await ai.complete(buildMessages(ticket, [...history, ...extra]));
+        const messages = buildMessages(ticket, [...history, ...extra]);
+        const last = messages.at(-1);
+        if (question && (last?.role !== 'user' || last.content !== question)) {
+          messages.push({ role: 'user', content: question });
+        }
+        reply = await ai.complete(messages);
       } catch (error) {
         console.error(`Ошибка ИИ в канале ${channel.id}:`, error);
       }
 
-      if (reply?.includes(SKIP)) {
-        reply = skippable ? null : fallback;
-      }
+      if (reply?.includes(SKIP)) reply = fallback;
     }
     if (!reply) return;
 
@@ -1155,10 +1166,21 @@ export function createTicketBot({ client, db, ai, servers, contextMessages, stea
 
     if (!ai) return;
 
-    const staffTalk = await db.recentStaffMessages(ticket.id, STAFF_SILENCE_MINUTES);
-    if (staffTalk.some((text) => !addressesBot(text, client.user.id, client.user.username))) return;
+    const { id: botId, username: botName } = client.user;
+    const repliedTo = message.mentions?.repliedUser?.id;
+    const addressedToBot = repliedTo === botId || addressesBot(content, botId, botName);
+    const addressedToSomeoneElse = Boolean(repliedTo) || /^<@!?\d+>/u.test(content);
+    if (!addressedToBot && (addressedToSomeoneElse || !isTicketQuestion(content))) return;
 
-    enqueue(message.channelId, () => respond(message.channel, { fallback: REPLY_FALLBACK, skippable: true }));
+    const staffTalk = await db.recentStaffMessages(ticket.id, STAFF_SILENCE_MINUTES);
+    if (staffTalk.some((text) => !addressesBot(text, botId, botName))) return;
+
+    const questionKey = JSON.stringify([ticket.id, content.toLowerCase().replace(/\s+/gu, ' ')]);
+    if (pendingQuestions.has(questionKey)) return;
+    pendingQuestions.add(questionKey);
+
+    enqueue(message.channelId, () => respond(message.channel, { question: content }))
+      .finally(() => pendingQuestions.delete(questionKey));
   }
 
   return { handleInteraction, handleMessage, cleanupOrphanTickets, ensureOpenTicketPermissions };

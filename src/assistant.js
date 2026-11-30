@@ -4,7 +4,7 @@ import { findType } from './form.js';
 const systemPrompt = readFileSync(new URL('../config/system-prompt.md', import.meta.url), 'utf8').trim();
 
 export const greetingRequest = (type) =>
-  `Заявка только что создана (тип: ${type.name}). Напиши короткое приветствие (3–4 предложения): поблагодари за анкету, ` +
+  `Заявка только что создана (тип: ${type.name}). Напиши приветствие из одного-двух предложений: поблагодари за анкету, ` +
   `скажи, что ${type.nextStep}, и предложи задать вопросы, если они есть. Не обещай принятие.`;
 
 const STATUS_TITLES = {
