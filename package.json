@@ -1,0 +1,21 @@
+{
+  "name": "discord-ticket-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Discord-бот для заявок и модерации с ИИ-ассистентом и хранением тикетов в Neon (Postgres)",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "test": "node --env-file-if-exists=.env --test"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "discord.js": "^14.16.3",
+    "pg": "^8.13.1",
+    "satori": "^0.62.0"
+  }
+}

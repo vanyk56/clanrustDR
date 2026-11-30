@@ -1,0 +1,39 @@
+{
+  "servers": [
+    {
+      "name": "Сервер 1",
+      "guildId": "1424464968438382767",
+      "panelChannelId": "1559511515684413530",
+      "panelKey": "main",
+      "types": ["clan"],
+      "ticketCategoryId": "1559514656320651325",
+      "staffRoleIds": [
+        "1424466632511852654",
+        "1548588658733482004",
+        "1559166190600060978",
+        "1424476290513113169"
+      ],
+      "acceptedRoleId": "1559166479436611624",
+      "ticketLogChannelId": null,
+      "voiceChannelId": null,
+      "streamChannelId": null,
+      "streamers": [],
+      "streamRolePing": null,
+      "stats": true
+    },
+    {
+      "name": "Сервер 2",
+      "guildId": "1493084946749853777",
+      "panelChannelId": "1561027943977984051",
+      "panelKey": "secondary",
+      "types": ["caller", "media", "moderator", "warn", "report"],
+      "ticketCategoryId": "1561029703794556958",
+      "staffRoleIds": ["1493147074005307392", "1493147514440912956", "1493170228295766210"],
+      "acceptedRoleId": null,
+      "ticketLogChannelId": null,
+      "voiceChannelId": null,
+      "events": true,
+      "rsvpChannelId": "1493114515418648668"
+    }
+  ]
+}

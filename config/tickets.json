@@ -1,0 +1,357 @@
+{
+  "panels": {
+    "main": {
+      "title": "Подать заявку",
+      "description": "Нажмите кнопку ниже и заполните анкету. Для заявки откроется приватный канал: там ответит ассистент, а модераторы напишут решение.\n\n> Ответы из этой формы получат модераторы. Не указывайте свои пароли и прочую конфиденциальную информацию."
+    },
+    "secondary": {
+      "title": "Тикеты",
+      "description": "Выберите причину обращения в меню ниже. Для заявки откроется приватный канал, где ответит ассистент и модераторы.\n\n> Ответы из этой формы получат модераторы. Не указывайте свои пароли и прочую конфиденциальную информацию."
+    }
+  },
+  "types": [
+    {
+      "id": "clan",
+      "name": "Заявка на участие",
+      "description": "Заявка игрока на участие в сообществе",
+      "button": "Подать тикет",
+      "emoji": "🎫",
+      "customEmoji": "help_application",
+      "channelPrefix": "тикет",
+      "title": "Подать заявку",
+      "nextStep": "в скором времени вас вызовут на обзвон",
+      "fields": [
+        {
+          "id": "name",
+          "label": "Ваше имя",
+          "placeholder": "Как к вам обращаться",
+          "style": "short",
+          "required": true,
+          "minLength": 2,
+          "maxLength": 50
+        },
+        {
+          "id": "hours",
+          "label": "Сколько у вас часов?",
+          "placeholder": "ваше количество часов",
+          "style": "short",
+          "required": true,
+          "maxLength": 100,
+          "requireDigit": true
+        },
+        {
+          "id": "age",
+          "label": "Сколько вам лет?",
+          "placeholder": "Ваш возраст",
+          "style": "short",
+          "required": true,
+          "maxLength": 3,
+          "numberRange": [10, 90]
+        },
+        {
+          "id": "daily_online",
+          "label": "Ваш суточный средний онлайн?",
+          "placeholder": "Ваш онлайн в день",
+          "style": "short",
+          "required": true,
+          "maxLength": 100,
+          "requireDigit": true
+        },
+        {
+          "id": "goal",
+          "label": "Почему хотите присоединиться?",
+          "style": "paragraph",
+          "required": true,
+          "minLength": 10,
+          "maxLength": 500,
+          "minWords": 2
+        },
+        {
+          "id": "about",
+          "label": "Расскажите о себе. (статы вашего пк и тд)",
+          "style": "paragraph",
+          "required": true,
+          "minLength": 20,
+          "maxLength": 1000,
+          "minWords": 3
+        },
+        {
+          "id": "steam",
+          "label": "Steam ID или ссылка на профиль",
+          "placeholder": "76561198… или steamcommunity.com/id/…",
+          "style": "short",
+          "required": true,
+          "maxLength": 200,
+          "pattern": "^(\\d{17}|https?://steamcommunity\\.com/\\S+|[A-Za-z0-9_-]{3,32})$",
+          "patternHint": "17 цифр Steam ID, ссылка на профиль steamcommunity.com или ник из 3–32 символов"
+        },
+        {
+          "id": "telegram",
+          "label": "Telegram",
+          "placeholder": "@username или t.me/username",
+          "style": "short",
+          "required": true,
+          "maxLength": 100,
+          "pattern": "^(@?[A-Za-z0-9_]{4,32}|https?://t\\.me/\\S+|t\\.me/\\S+)$",
+          "patternHint": "@username (от 4 символов) или ссылка t.me/…"
+        }
+      ]
+    },
+    {
+      "id": "caller",
+      "name": "Коллер (16+)",
+      "description": "Заявка на роль коллера во время файтов (16+)",
+      "button": "Коллер 16+",
+      "emoji": "📞",
+      "customEmoji": "help_caller",
+      "channelPrefix": "тикет-коллер",
+      "title": "Заявка на коллера",
+      "nextStep": "модераторы рассмотрят заявку и ответят в этом канале",
+      "fields": [
+        {
+          "id": "name",
+          "label": "Ваше имя",
+          "placeholder": "Как к вам обращаться",
+          "style": "short",
+          "required": true,
+          "minLength": 2,
+          "maxLength": 50
+        },
+        {
+          "id": "age",
+          "label": "Сколько вам лет?",
+          "placeholder": "16 и больше",
+          "style": "short",
+          "required": true,
+          "maxLength": 3,
+          "numberRange": [16, 90]
+        },
+        {
+          "id": "hours",
+          "label": "Сколько у вас часов?",
+          "placeholder": "ваше количество часов",
+          "style": "short",
+          "required": true,
+          "maxLength": 100,
+          "requireDigit": true
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "name": "Медиа",
+      "description": "Сотрудничество: YouTube, Twitch, TikTok",
+      "button": "Медиа",
+      "emoji": "🎬",
+      "customEmoji": "help_media",
+      "channelPrefix": "тикет-медиа",
+      "title": "Заявка на сотрудничество",
+      "nextStep": "модераторы посмотрят ваши каналы и ответят в этом канале",
+      "fields": [
+        {
+          "id": "name",
+          "label": "Ваше имя",
+          "placeholder": "Как к вам обращаться",
+          "style": "short",
+          "required": true,
+          "minLength": 2,
+          "maxLength": 50
+        },
+        {
+          "id": "channel",
+          "label": "Ссылка на ваш канал",
+          "placeholder": "YouTube, Twitch, TikTok и т.д.",
+          "style": "short",
+          "required": true,
+          "maxLength": 300,
+          "requireLink": true
+        },
+        {
+          "id": "extra_link",
+          "label": "Вторая ссылка (необязательно)",
+          "placeholder": "другой канал или профиль",
+          "style": "short",
+          "required": false,
+          "maxLength": 300,
+          "requireLink": true
+        },
+        {
+          "id": "content",
+          "label": "Чем занимаетесь в контенте?",
+          "style": "paragraph",
+          "required": true,
+          "minLength": 10,
+          "maxLength": 500,
+          "minWords": 2
+        }
+      ]
+    },
+    {
+      "id": "moderator",
+      "name": "Модератор",
+      "description": "Помощь в модерации и развитии сервера",
+      "button": "Модератор",
+      "emoji": "🛡️",
+      "customEmoji": "help_mod",
+      "channelPrefix": "тикет-модератор",
+      "title": "Заявка на модератора",
+      "nextStep": "модераторы рассмотрят заявку и ответят в этом канале",
+      "fields": [
+        {
+          "id": "name",
+          "label": "Ваше имя",
+          "placeholder": "Как к вам обращаться",
+          "style": "short",
+          "required": true,
+          "minLength": 2,
+          "maxLength": 50
+        },
+        {
+          "id": "age",
+          "label": "Сколько вам лет?",
+          "placeholder": "16 и больше",
+          "style": "short",
+          "required": true,
+          "maxLength": 3,
+          "numberRange": [16, 90]
+        },
+        {
+          "id": "hours",
+          "label": "Сколько у вас часов?",
+          "placeholder": "ваше количество часов",
+          "style": "short",
+          "required": true,
+          "maxLength": 100,
+          "requireDigit": true
+        },
+        {
+          "id": "mod_experience",
+          "label": "Опыт модерации (где и сколько)",
+          "style": "paragraph",
+          "required": true,
+          "minLength": 10,
+          "maxLength": 500,
+          "minWords": 2
+        },
+        {
+          "id": "why",
+          "label": "Почему хотите стать модератором?",
+          "style": "paragraph",
+          "required": true,
+          "minLength": 20,
+          "maxLength": 1000,
+          "minWords": 3
+        }
+      ]
+    },
+    {
+      "id": "warn",
+      "name": "Обжаловать варн",
+      "description": "Обжалование полученного варна или выговора",
+      "button": "Обжаловать варн",
+      "emoji": "⚠️",
+      "customEmoji": "help_warn",
+      "channelPrefix": "тикет-варн",
+      "title": "Обжалование варна",
+      "nextStep": "модераторы рассмотрят вашу апелляцию и ответят в этом канале",
+      "fields": [
+        {
+          "id": "name",
+          "label": "Ваше имя",
+          "placeholder": "Как к вам обращаться",
+          "style": "short",
+          "required": true,
+          "minLength": 2,
+          "maxLength": 50
+        },
+        {
+          "id": "warn_date",
+          "label": "Когда вам был выдан варн?",
+          "placeholder": "Дата и время (например: вчера в 18:00 или 25.10)",
+          "style": "short",
+          "required": true,
+          "minLength": 3,
+          "maxLength": 100
+        },
+        {
+          "id": "warn_reason",
+          "label": "За что вам был выдан варн?",
+          "placeholder": "Причина варна или пункт правил",
+          "style": "paragraph",
+          "required": true,
+          "minLength": 5,
+          "maxLength": 500,
+          "minWords": 2
+        },
+        {
+          "id": "appeal_reason",
+          "label": "Почему вы считаете, что его нужно снять?",
+          "placeholder": "Подробно и аргументированно объясните свою позицию",
+          "style": "paragraph",
+          "required": true,
+          "minLength": 15,
+          "maxLength": 1000,
+          "minWords": 3
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "name": "Жалоба на участника",
+      "description": "Жалоба на нарушение правил (тимкилл, воровство)",
+      "button": "Жалоба на участника",
+      "emoji": "🚨",
+      "customEmoji": "help_report",
+      "channelPrefix": "тикет-донос",
+      "title": "Жалоба на участника",
+      "nextStep": "модераторы и руководство рассмотрят жалобу и ответят в этом канале",
+      "fields": [
+        {
+          "id": "name",
+          "label": "Ваше имя / ник",
+          "placeholder": "Как к вам обращаться",
+          "style": "short",
+          "required": true,
+          "minLength": 2,
+          "maxLength": 50
+        },
+        {
+          "id": "target",
+          "label": "Ник или Discord нарушителя",
+          "placeholder": "Ник участника или @username",
+          "style": "short",
+          "required": true,
+          "minLength": 2,
+          "maxLength": 100
+        },
+        {
+          "id": "violation_date",
+          "label": "Когда это произошло?",
+          "placeholder": "Дата и время (например: сегодня в 19:00)",
+          "style": "short",
+          "required": true,
+          "minLength": 3,
+          "maxLength": 100
+        },
+        {
+          "id": "reason",
+          "label": "Что произошло? (суть нарушения)",
+          "placeholder": "Подробно опишите ситуацию: тимкилл, кража лута, оскорбления и т.д.",
+          "style": "paragraph",
+          "required": true,
+          "minLength": 10,
+          "maxLength": 1000,
+          "minWords": 3
+        },
+        {
+          "id": "evidence",
+          "label": "Доказательства (ссылки на фото/видео)",
+          "placeholder": "Ссылки на YouTube, Imgur, Medal, скриншоты...",
+          "style": "short",
+          "required": false,
+          "maxLength": 500
+        }
+      ]
+    }
+  ]
+}
