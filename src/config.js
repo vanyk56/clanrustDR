@@ -24,9 +24,9 @@ export const config = {
     apiKey: process.env.STEAM_API_KEY?.trim() || null,
   },
   ai: {
-    baseUrl: (process.env.CCODE_BASE_URL?.trim() || 'https://api.ccode.si/v1').replace(/\/$/, ''),
-    apiKey: required('CCODE_API_KEY'),
-    model: process.env.AI_MODEL?.trim() || 'deepseek-v4.1-flash-free',
+    baseUrl: (process.env.RIVER_BASE_URL?.trim() || 'https://api.river.ai/v1').replace(/\/$/, ''),
+    apiKey: required('RIVER_API_KEY'),
+    model: process.env.AI_MODEL?.trim() || 'zai-org/GLM-5.3-Flash',
     maxTokens: positiveNumber('AI_MAX_TOKENS', 700),
     contextMessages: positiveNumber('AI_CONTEXT_MESSAGES', 30),
   },
