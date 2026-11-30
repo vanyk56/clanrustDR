@@ -61,7 +61,7 @@ cp .env.example .env
 | `DATABASE_URL` | Строка подключения Neon |
 | `RIVER_API_KEY` | Ключ River API |
 | `RIVER_BASE_URL` | По умолчанию `https://api.river.ai/v1` |
-| `AI_MODEL` | По умолчанию `zai-org/GLM-5.3-Flash` |
+| `AI_MODEL` | По умолчанию `deepseek-ai/DeepSeek-V4.1-Flash` |
 | `AI_CONTEXT_MESSAGES` | Сколько последних сообщений тикета уходит модели как память. По умолчанию 30 |
 | `AI_MAX_TOKENS` | Лимит длины ответа. По умолчанию 700 |
 

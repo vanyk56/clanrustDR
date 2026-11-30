@@ -26,7 +26,7 @@ export const config = {
   ai: {
     baseUrl: (process.env.RIVER_BASE_URL?.trim() || 'https://api.river.ai/v1').replace(/\/$/, ''),
     apiKey: required('RIVER_API_KEY'),
-    model: process.env.AI_MODEL?.trim() || 'zai-org/GLM-5.3-Flash',
+    model: process.env.AI_MODEL?.trim() || 'deepseek-ai/DeepSeek-V4.1-Flash',
     maxTokens: positiveNumber('AI_MAX_TOKENS', 700),
     contextMessages: positiveNumber('AI_CONTEXT_MESSAGES', 30),
   },

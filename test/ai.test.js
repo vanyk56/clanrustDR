@@ -21,7 +21,7 @@ test('клиент шлёт запрос в формате chat/completions и �
   const ai = createAiClient({
     baseUrl: 'https://api.example.test/v1',
     apiKey: 'test-key',
-    model: 'zai-org/GLM-5.3-Flash',
+    model: 'deepseek-ai/DeepSeek-V4.1-Flash',
     maxTokens: 300,
     fetchImpl,
   });
@@ -31,7 +31,7 @@ test('клиент шлёт запрос в формате chat/completions и �
   assert.equal(reply, 'Здравствуйте!');
   assert.equal(captured.url, 'https://api.example.test/v1/chat/completions');
   assert.equal(captured.init.headers.Authorization, 'Bearer test-key');
-  assert.equal(captured.body.model, 'zai-org/GLM-5.3-Flash');
+  assert.equal(captured.body.model, 'deepseek-ai/DeepSeek-V4.1-Flash');
   assert.equal(captured.body.max_tokens, 300);
 });
 
