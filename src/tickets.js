@@ -192,20 +192,20 @@ export function createTicketBot({ client, db, ai, servers, contextMessages, stea
     const ticket = await db.findTicketByChannel(channel.id);
     if (!ticket || ticket.status === 'closed') return;
 
-    let reply;
-    try {
-      const history = await db.recentMessages(ticket.id, contextMessages);
-      reply = await ai.complete(buildMessages(ticket, [...history, ...extra]));
-    } catch (error) {
-      console.error(`Ошибка ИИ в канале ${channel.id}:`, error);
-      if (!fallback) return;
-      reply = fallback;
-    }
+    let reply = fallback;
+    if (ai) {
+      try {
+        const history = await db.recentMessages(ticket.id, contextMessages);
+        reply = await ai.complete(buildMessages(ticket, [...history, ...extra]));
+      } catch (error) {
+        console.error(`Ошибка ИИ в канале ${channel.id}:`, error);
+      }
 
-    if (reply.includes(SKIP)) {
-      if (skippable || !fallback) return;
-      reply = fallback;
+      if (reply?.includes(SKIP)) {
+        reply = skippable ? null : fallback;
+      }
     }
+    if (!reply) return;
 
     for (const chunk of splitMessage(reply)) {
       await channel.send({ content: chunk, allowedMentions: { parse: [] } });
@@ -1152,6 +1152,8 @@ export function createTicketBot({ client, db, ai, servers, contextMessages, stea
       authorName: message.author.username,
       content,
     });
+
+    if (!ai) return;
 
     const staffTalk = await db.recentStaffMessages(ticket.id, STAFF_SILENCE_MINUTES);
     if (staffTalk.some((text) => !addressesBot(text, client.user.id, client.user.username))) return;

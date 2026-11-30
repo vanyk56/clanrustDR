@@ -25,7 +25,8 @@ const COMMANDS = [
 ];
 
 const db = createDb(config.database.url);
-const ai = createAiClient({ ...config.ai });
+const ai = config.ai.apiKey ? createAiClient(config.ai) : null;
+if (!ai) console.warn('RIVER_API_KEY не задан. ИИ-ответы в тикетах отключены.');
 const client = new Client({
   intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent],
 });

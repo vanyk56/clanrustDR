@@ -59,7 +59,7 @@ cp .env.example .env
 |---|---|
 | `DISCORD_TOKEN` | Токен бота |
 | `DATABASE_URL` | Строка подключения Neon |
-| `RIVER_API_KEY` | Ключ River API |
+| `RIVER_API_KEY` | Ключ River API для ИИ-ответов. Без ключа доступны тикеты и команды модерации |
 | `RIVER_BASE_URL` | По умолчанию `https://api.river.ai/v1` |
 | `AI_MODEL` | По умолчанию `deepseek-ai/DeepSeek-V4.1-Flash` |
 | `AI_CONTEXT_MESSAGES` | Сколько последних сообщений тикета уходит модели как память. По умолчанию 30 |
@@ -98,7 +98,7 @@ npm start       # запуск бота
 
 1. Railway → **New Project** → **Deploy from GitHub repo** → выберите репозиторий бота и его основную ветку.
 2. Railway прочитает `railway.json`: сборка Railpack, запуск `npm start`, перезапуск при падении (до 10 раз). Node берётся из `engines` в `package.json` (>=22.9).
-3. Вкладка **Variables** сервиса: добавьте переменные `DISCORD_TOKEN`, `DATABASE_URL`, `RIVER_API_KEY` (остальные необязательны). ID серверов, каналов и ролей не в Variables, а в `config/servers.json`: заполните его до деплоя, иначе бот не запустится и покажет, какое поле пустое. `.env` на Railway не нужен и не загружается.
+3. Вкладка **Variables** сервиса: добавьте переменные `DISCORD_TOKEN` и `DATABASE_URL`. Для ответов ИИ добавьте `RIVER_API_KEY`. ID серверов, каналов и ролей не в Variables, а в `config/servers.json`: заполните его до деплоя, иначе бот не запустится и покажет, какое поле пустое. `.env` на Railway не нужен и не загружается.
 4. Для `DATABASE_URL` используйте строку из Neon с `sslmode=require`.
 5. Вкладка **Settings → Networking**: публичный домен не создавайте. Если Railway предложит его, отключите.
 6. После деплоя откройте **Deployments → Logs**. Должно появиться `Бот ... запущен, команды зарегистрированы на сервере ...`, а таблицы в Neon создаются автоматически.
